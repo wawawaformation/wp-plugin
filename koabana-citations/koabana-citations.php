@@ -4,6 +4,8 @@
  * Description: Gestion des citations chiens et chats.
  * Version: 1.0.0
  * Author: David
+ * License: GPL v3
+ * Contact: contact@david-legrand.fr
  */
 
 declare(strict_types=1);
@@ -135,3 +137,25 @@ function koabana_random_quote_shortcode(array $atts = []): string
 }
 
 add_shortcode('animal_quote', 'koabana_random_quote_shortcode');
+
+/**
+ * Affiche un rappel des shortcodes sur les écrans Citations.
+ *
+ * @return void
+ */
+function koabana_citations_admin_shortcode_notice(): void
+{
+    if (!function_exists('get_current_screen')) {
+        return;
+    }
+
+    $screen = get_current_screen();
+
+    if (!$screen || $screen->post_type !== 'citation') {
+        return;
+    }
+
+    echo '<div class="notice notice-info"><p><strong>Info module :</strong> Gère des citations et permet d\'afficher une citation aléatoire selon le type d\'animal.</p><p><strong>Shortcodes:</strong> <code>[animal_quote]</code> (aléatoire) - <code>[animal_quote type="chien"]</code> ou <code>[animal_quote type="chat"]</code>.</p></div>';
+}
+
+add_action('admin_notices', 'koabana_citations_admin_shortcode_notice');

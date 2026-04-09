@@ -4,6 +4,8 @@
  * Description: Formulaire de premier contact pour les clients de L'il'eau Chiens.
  * Version: 1.0.0
  * Author: Koabana
+ * License: GPL v3
+ * Contact: contact@david-legrand.fr
  * Text Domain: koabana-premier-contact
  */
 
@@ -117,6 +119,7 @@ final class KoabanaPremierContact
         echo '<div class="wrap">';
         echo '<h1>Koabana - Premier Contact</h1>';
         echo '<p>Réglages du formulaire de premier contact.</p>';
+        echo '<div class="notice notice-info"><p><strong>Info module :</strong> Formulaire de premier contact avancé avec champs détaillés et pièce jointe.</p><p><strong>Shortcode:</strong> <code>[koabana_premier_contact]</code></p></div>';
         echo '<form method="post" action="options.php">';
 
         settings_fields('koabana_premier_contact_settings_group');

@@ -4,6 +4,8 @@
  * Description: Gestion des sliders du site.
  * Version: 1.0.0
  * Author: David
+ * License: GPL v3
+ * Contact: contact@david-legrand.fr
  */
 
 declare(strict_types=1);
@@ -191,3 +193,25 @@ function koabana_slider_shortcode(array $atts = []): string
 }
 
 add_shortcode('koabana_slider', 'koabana_slider_shortcode');
+
+/**
+ * Affiche un rappel du shortcode sur les écrans Slides.
+ *
+ * @return void
+ */
+function koabana_slider_admin_shortcode_notice(): void
+{
+    if (!function_exists('get_current_screen')) {
+        return;
+    }
+
+    $screen = get_current_screen();
+
+    if (!$screen || $screen->post_type !== 'slide') {
+        return;
+    }
+
+    echo '<div class="notice notice-info"><p><strong>Info module :</strong> Gère des slides par groupe pour afficher des sliders sur le site.</p><p><strong>Shortcode:</strong> <code>[koabana_slider group="nom-du-groupe"]</code></p></div>';
+}
+
+add_action('admin_notices', 'koabana_slider_admin_shortcode_notice');

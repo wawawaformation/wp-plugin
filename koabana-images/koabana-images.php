@@ -4,6 +4,8 @@
  * Description: Convertit automatiquement les images uploadées en WebP, limite la taille maximale et applique une qualité de compression configurable.
  * Version: 1.4.0
  * Author: Koabana
+ * License: GPL v3
+ * Contact: contact@david-legrand.fr
  * Text Domain: koabana-images
  */
 
@@ -122,6 +124,7 @@ final class KoabanaImages
         echo '<div class="wrap">';
         echo '<h1>Îl\'eau Chiens - Images</h1>';
         echo '<p>Réglages de conversion automatique des images en WebP.</p>';
+        echo '<div class="notice notice-info"><p><strong>Info module :</strong> Optimise automatiquement les images uploadées en WebP avec des limites de dimensions et un niveau de qualité configurable.</p></div>';
         echo '<form method="post" action="options.php">';
 
         settings_fields('koabana_images_settings_group');

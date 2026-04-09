@@ -4,6 +4,8 @@
  * Description: Gestion de la FAQ chiens et chats.
  * Version: 1.0.0
  * Author: David
+ * License: GPL v3
+ * Contact: contact@david-legrand.fr
  */
 
 declare(strict_types=1);
@@ -88,4 +90,26 @@ function koabana_faq_shortcode(array $atts = []): string
 }
 
 add_shortcode('koabana_faq', 'koabana_faq_shortcode');
+
+/**
+ * Affiche un rappel du shortcode sur les écrans d'administration de la FAQ.
+ *
+ * @return void
+ */
+function koabana_faq_admin_shortcode_notice(): void
+{
+    if (!function_exists('get_current_screen')) {
+        return;
+    }
+
+    $screen = get_current_screen();
+
+    if (!$screen || $screen->post_type !== 'faq') {
+        return;
+    }
+
+    echo '<div class="notice notice-info"><p><strong>Info module :</strong> Gère une foire aux questions et affiche automatiquement les réponses publiées.</p><p><strong>Shortcode FAQ:</strong> <code>[koabana_faq]</code></p></div>';
+}
+
+add_action('admin_notices', 'koabana_faq_admin_shortcode_notice');
 

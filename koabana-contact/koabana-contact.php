@@ -4,6 +4,8 @@
  * Description: Formulaire de contact simple pour Koabana.
  * Version: 1.0.0
  * Author: Koabana
+ * License: GPL v3
+ * Contact: contact@david-legrand.fr
  * Text Domain: koabana-contact
  */
 
@@ -116,6 +118,7 @@ final class KoabanaContact
         echo '<div class="wrap">';
         echo '<h1>Koabana - Contact</h1>';
         echo '<p>Reglages du formulaire de contact.</p>';
+        echo '<div class="notice notice-info"><p><strong>Info module :</strong> Formulaire de contact simple avec envoi email et message de confirmation.</p><p><strong>Shortcode:</strong> <code>[koabana_contact]</code></p></div>';
         echo '<form method="post" action="options.php">';
 
         settings_fields('koabana_contact_settings_group');

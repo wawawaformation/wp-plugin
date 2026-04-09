@@ -4,6 +4,8 @@
  * Description: Champs simples de référencement pour pages et articles.
  * Version: 1.0.2
  * Author: Koabana
+ * License: GPL v3
+ * Contact: contact@david-legrand.fr
  * Text Domain: koabana-referencement
  */
 

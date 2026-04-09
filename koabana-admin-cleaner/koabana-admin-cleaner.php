@@ -4,6 +4,8 @@
  * Description: Masque certains menus de l’administration via une page de réglages.
  * Version: 1.0.0
  * Author: David
+ * License: GPL v3
+ * Contact: contact@david-legrand.fr
  */
 
 declare(strict_types=1);
@@ -36,6 +38,9 @@ function koabana_admin_cleaner_get_menu_choices(): array
         'edit.php?post_type=faq'      => 'FAQ',
         'edit.php?post_type=slide'    => 'Slides',
         'edit.php?post_type=citation' => 'Citations',
+        'options-general.php?page=koabana-images' => 'Koabana - Images',
+        'options-general.php?page=koabana-contact' => 'Koabana - Contact',
+        'options-general.php?page=koabana-premier-contact' => 'Koabana - Premier Contact',
     ];
 }
 
@@ -101,6 +106,11 @@ function koabana_admin_cleaner_hide_selected_menus(): void
             continue;
         }
 
+        if (preg_match('/^([^?]+)\?page=([^&]+)$/', $menu_slug, $matches) === 1) {
+            remove_submenu_page($matches[1], $matches[2]);
+            continue;
+        }
+
         remove_menu_page($menu_slug);
     }
 }
@@ -126,6 +136,7 @@ function koabana_admin_cleaner_render_page(): void
 
     echo '<div class="wrap">';
     echo '<h1>Îl’eau Chiens - Admin Cleaner</h1>';
+    echo '<div class="notice notice-info"><p><strong>Info module :</strong> Permet de masquer des menus d\'administration WordPress selon vos besoins.</p></div>';
 
      koabana_admin_cleaner_render_plugin_updates();
     echo '<form method="post" action="options.php">';
